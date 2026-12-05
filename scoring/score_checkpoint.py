@@ -154,7 +154,8 @@ def choose_tokenizer(encoders, files, choice):
                 "The tokenizer descriptions in this repository do not give the same token ids on this text.\n"
                 + "".join(f"  {pair}: identical on {n} of {len(files)} files\n" for pair, n in agreement.items())
                 + "Find out which one the model was trained with and pass it with --tokenizer. For LLaMA-style\n"
-                "repositories that ship tokenizer.model it is sentencepiece; hf is the class transformers builds.")
+                "repositories that ship tokenizer.model it is sentencepiece. When the class that transformers builds\n"
+                "(hf) differs from the repository's tokenizer.json (json), the file is the one the developer shipped.")
         choice = "hf"
     elif choice not in ids:
         raise SystemExit(f"--tokenizer {choice}: this repository has no such tokenizer file "

@@ -5,11 +5,13 @@ by release date then loss; a checkpoint is on the line when it beats every earli
 recomputes the line on: C++ only, Python only, and 2,000 resamples of the files (C++ and Python files drawn
 separately, with replacement).
 
-Per-file scores come from our own runs (data/scores/per_file/*.json). Checkpoints scored only by others have no
-per-file scores here, so they cannot be resampled; they are moved by the noise shared by all models (see below),
-and their shares are approximate. With --index-page, per-file scores of the checkpoints covered by the
-Pre-training Index are read from a saved copy of its page (https://eliebak.com/pretraining-index), which leaves
-only Marin's Kimi K2 Base and DeepSeek V3.2 Exp Base without per-file scores.
+Per-file scores come from our own runs (data/scores/per_file/*.json). A resampled score is the plotted value
+times the ratio of the resampled to the full-set per-file score, so a checkpoint plotted at Marin's number but also
+scored by us (DeepSeek V3.2 Exp Base) keeps Marin's level and takes its file-to-file variation from our run.
+Checkpoints scored only by others have no per-file scores here, so they cannot be resampled; they are moved by the
+noise shared by all models (see below), and their shares are approximate. With --index-page, per-file scores of
+the checkpoints covered by the Pre-training Index are read from a saved copy of its page
+(https://eliebak.com/pretraining-index), which leaves only Marin's Kimi K2 Base without per-file scores.
 
 Output: data/line_robustness.csv and a printed summary.   Run: python scripts/check_line.py [--index-page FILE]
 """
@@ -101,8 +103,13 @@ def main():
     for r in pts:
         pf = own.get(r["hf_repo"]) or idx.get(r["hf_repo"].lower())
         src = "own run" if r["hf_repo"] in own else ("index" if pf else "aggregates only")
+        same = (src == "own run" and r["source"].startswith("this work")) or \
+               (src == "index" and r["source"].startswith("Pre-training Index"))
+        if pf and not same:                           # level from another measurer, variation from these files
+            src += " (plotted value is %s)" % ("Marin's" if r["source"].startswith("Marin") else "another measurer's")
         models.append(dict(name=r["label"], date=r["date_iso"], cpp=float(r["cpp_bpb"]), py=float(r["python_bpb"]),
-                           mean=float(r["loss"]), pf=pf, src=src, drawn=r["series"] == "frontier" or r["tier"] != ""))
+                           mean=float(r["loss"]), pf=pf, src=src, same=same,
+                           drawn=r["series"] == "frontier" or r["tier"] != ""))
         if src == "own run" and kept is None:
             kept = sorted(pf)                         # the 960 row ids
     cpp_rows = [x for x in kept if x < 6000]
@@ -118,7 +125,8 @@ def main():
             m[lang + "_bits"] = np.array([m["pf"][x][1] for x in rows_], float)
         m["cpp_full"] = m["cpp_bits"].sum() / m["cpp_bytes"].sum()
         m["py_full"] = m["py_bits"].sum() / m["py_bytes"].sum()
-        worst = max(worst, abs((m["cpp_full"] + m["py_full"]) / 2 / m["mean"] - 1))
+        if m["same"]:
+            worst = max(worst, abs((m["cpp_full"] + m["py_full"]) / 2 / m["mean"] - 1))
     cands = [(m["date"], m["name"]) for m in models]
     full = line(cands, {m["name"]: m["mean"] for m in models})
     on_cpp = line(cands, {m["name"]: m["cpp"] for m in models})
@@ -133,11 +141,11 @@ def main():
         score, rc, rp = {}, [], []
         for m in models:
             if m["pf"]:
-                c = m["cpp_bits"][ic].sum() / m["cpp_bytes"][ic].sum()
-                y = m["py_bits"][ip].sum() / m["py_bytes"][ip].sum()
-                score[m["name"]] = (c + y) / 2
-                rc.append(c / m["cpp_full"])
-                rp.append(y / m["py_full"])
+                kc = m["cpp_bits"][ic].sum() / m["cpp_bytes"][ic].sum() / m["cpp_full"]
+                kp = m["py_bits"][ip].sum() / m["py_bytes"][ip].sum() / m["py_full"]
+                score[m["name"]] = (m["cpp"] * kc + m["py"] * kp) / 2      # plotted level, resampled variation
+                rc.append(kc)
+                rp.append(kp)
         # A checkpoint with aggregates only cannot be resampled. Holding it fixed while its neighbours move would
         # overstate how often it changes places, because most of the resampling noise is shared by all models
         # (some files are harder for everyone). So it is moved by that shared factor: the mean ratio of resampled
@@ -165,7 +173,8 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print("wrote", os.path.relpath(a.out), "| %d pretrain checkpoints, %d with per-file scores; per-file sums "
-          "reproduce the plotted means within %.2f%%" % (len(models), sum(1 for m in models if m["pf"]), 100 * worst))
+          "reproduce the plotted means within %.2f%% where both come from the same run" % (
+              len(models), sum(1 for m in models if m["pf"]), 100 * worst))
     print("line on the mean:   ", " > ".join(full))
     print("line on C++ only:   ", " > ".join(on_cpp))
     print("line on Python only:", " > ".join(on_py))

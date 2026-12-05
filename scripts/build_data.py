@@ -32,10 +32,6 @@ NOT_PURE_PRETRAIN = {
     "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16",
     "stepfun-ai/Step-3.5-Flash-Base-Midtrain",
 }
-# Our score table flags DeepSeek V3.1 Base as doubtful only because its model card says nothing about the training
-# stage. Its developer names it Base and Aether's table lists it as a pretrained base, so it is drawn as one
-# (it is above the line either way).
-BASE_BY_NAME = {"deepseek-ai/DeepSeek-V3.1-Base"}
 # Checkpoint kind of each Marin-scored model: "base" = pretrained weights, "post" = post-trained weights (no base
 # checkpoint released). Sources: Microsoft's MAI-2 report (Kimi K3, Qwen3.8, MiMo are post-trained), Thinking
 # Machines' Inkling 2 Small post (GLM-5.3, GLM-5.3 Flash, DeepSeek V4.1 Flash, Kimi K3.1 Pro need "base-recovered"
@@ -84,8 +80,8 @@ FRONTIER_POST = {
 }
 # Left off the figure by the author's decision: ERNIE 5.5 Flash Base (0.2589 on the index's per-file data, not
 # scored by us) would be the last point of the line, but its lead over DeepSeek V4 Pro Base comes almost entirely
-# from the Python files (9.4% lower there, 0.4% on C++). It stays in loss_points.csv with series "removed" and is
-# never drawn and never on the line. Repository prefixes:
+# from the Python files (about 9% lower there, 0.3% on C++). It stays in loss_points.csv with series "removed" and
+# is never drawn and never on the line. Repository prefixes:
 OFF_FIGURE = ("baidu/ERNIE-5.5-Flash",)
 
 # ---- dates ----------------------------------------------------------------------------------------------------
@@ -187,9 +183,6 @@ def main():
         kind = r.get("checkpoint_kind", "base") or "base"
         kind = "base" if kind == "base" else ("base_doubt" if kind.startswith("base") else "post")
         source = "this work (scored on Modal with Marin's protocol)"
-        if r["hf_repo"] in BASE_BY_NAME:
-            kind = "base"
-            source += "; pretrain checkpoint by its name, the model card does not describe the training stage"
         open_rows.append({
             "panel": "Open-weight",
             "series": "",

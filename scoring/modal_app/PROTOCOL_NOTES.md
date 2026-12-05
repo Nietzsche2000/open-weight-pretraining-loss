@@ -66,7 +66,7 @@ columns filled, and is not plotted).
 C++ agrees; Python is 1.3% lower here and the mean 0.9% lower. The cause was not found. Ruled out: the tokenizer
 (ids equal the repo's tokenizer.json on all 960 files under transformers 5.26.0 and under 4.46.3, the version
 DeepSeek's cards name); document length (this run sits 0.1 to 0.2% below DeepSeek V3.1 Base in every length bin
-of both languages, as the two models do in Aether's table: 0.3325 against 0.3332). Marin publishes aggregates
+of both languages, as the two models do in the table at github.com/astOwOlfo/perplexity_and_benchmarks_public: 0.3325 against 0.3332). Marin publishes aggregates
 only for this model, so a per-file comparison is not possible from here.
 
 ## Things that differ between models
@@ -268,7 +268,7 @@ Generated 2026-12-05 00:07 UTC.
 
 Not scored:
 
-- `tiiuae/falcon-180B`: gated; access refused (403)
+- `tiiuae/falcon-180B`: gated; the account that was used had not accepted its terms (403)
 - `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16`: not a pure pretrain checkpoint (card: continued pre-training plus software-engineering mid-training); needs repository code
 - `stepfun-ai/Step-3.5-Flash-Base`: the repo holds weights and config only: no tokenizer and none of the code its config points to (both exist only in StepFun's post-trained repo), and transformers 5.26.0 rejects its config (45 layers against 46 layer types). Scoring it would need third-party code from another repo and an older transformers; not pursued (the Pre-training Index puts it at 0.3206 on its code column, behind DeepSeek V4 Flash Base at 0.2959)
 - `stepfun-ai/Step-3.5-Flash-Base-Midtrain`: mid-trained variant by name

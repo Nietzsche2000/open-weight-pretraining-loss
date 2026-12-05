@@ -4,8 +4,8 @@ How the scores in `data/scores/` were measured, and how to measure them again.
 
 ## The measurement
 
-- **Text.** The `content` column of the Hugging Face dataset `Jellyfish042/UncheatableEval-2026-10` at revision `87a300906c15c2433c5285035042dabdcbec0725`: the `github_cpp` and `github_python` rows, 500 each, minus 40 rows that the Marin project screened out ([marin-community/marin, issue 12173](https://github.com/marin-community/marin/issues/12173)). 470 C++ files and 490 Python files remain, about 5 KB each.
-- **Tokens.** Each file is tokenised without special tokens, and one start token is put in front of it: the tokenizer's BOS, or its EOS when it declares no BOS (Marin's rule). Every token of the file is predicted once.
+- **Text.** The `content` column of the Hugging Face dataset `Jellyfish042/UncheatableEval-2026-10` at revision `87a300906c15c2433c5285035042dabdcbec0725`: the `github_cpp` and `github_python` rows, 500 each, minus 40 rows that the Marin project screened out ([marin-community/marin, issue 12173](https://github.com/marin-community/marin/issues/12173)). 470 C++ files and 490 Python files remain. The dataset keeps the beginning of each file, about 5 KB on average, so most files are cut.
+- **Tokens.** Each file is tokenised without special tokens, and one start token is put in front of it: the tokenizer's beginning-of-sequence token (BOS), or its end-of-sequence token (EOS) when it declares no BOS (Marin's rule). Every token of the file is predicted once. Two published rows start differently: GLM-4.5 Base with GLM's official two-token prefix `[gMASK]<sop>`, and Qwen 72B with a start token given by its id, because its tokenizer declares neither.
 - **Chunks.** A file with more than 4,000 tokens is cut into chunks that each start again from the start token. This happens for one file with one tokenizer, except for the two models with a 2,048-token context, whose files are cut at 2,047 tokens.
 - **Numerics.** Weights in bfloat16, one sequence per forward pass, cross-entropy on float32 logits, summed in float64.
 - **Result.** Bits per byte of a language = summed negative log-likelihood in nats / (ln 2 × summed UTF-8 bytes of its files). The reported number is the plain mean of the C++ value and the Python value.
@@ -18,7 +18,7 @@ A repository can describe its tokenizer in up to three ways: the class that `tra
 
 We learned this from a wrong number. Our first Llama 2 70B run used the tokenizer that transformers 5.26.0 builds for a repository that ships only `tokenizer.model`. It splits indented lines differently from sentencepiece (`▁▁▁▁ if` instead of `▁▁▁ ▁if`), the ids matched sentencepiece's in 32 of 960 files, and the score came out at 0.471 bits per byte, worse than published scores of the smaller Llama 2 models. That run is not in this repository.
 
-`score_checkpoint.py` therefore runs every description present in the repository over all files before it loads the model (but after downloading the checkpoint), and stops if they differ until `--tokenizer hf|json|sentencepiece` says which to use. Of the checkpoints here, three needed a choice, and sentencepiece was used for each: Llama 2 70B, Yi 34B and Jamba v0.1.
+`score_checkpoint.py` therefore runs every description present in the repository over all files before it loads the model (but after downloading the checkpoint), and stops if they differ until `--tokenizer hf|json|sentencepiece` says which to use. Of the checkpoints here, six needed a choice: sentencepiece for Llama 2 70B, Yi 34B and Jamba v0.1; `tokenizer.json` for Qwen3 14B Base and Ripple 65B; and the transformers class for Qwen3.5 35B-A3B Base, where the two differ on one file. The column `tokenizer_used` of `data/scores/our_scores.csv` records the choice for every row.
 
 ## `score_checkpoint.py`: score one checkpoint on your own GPUs
 
@@ -30,8 +30,8 @@ python scoring/score_checkpoint.py --repo google/gemma-4-31B \
 
 It downloads the dataset file, checks its SHA-256, builds the 960-file subset, downloads the checkpoint, and prints the C++, Python and mean values. The result file has the same per-file layout as `data/scores/per_file/`.
 
-- **Hardware.** The weights are loaded in bfloat16, about 2 GB per billion parameters plus some headroom, spread over all visible GPUs. Four of the validation models (20B to 34B parameters) each fit on one 80 GB GPU, where they took 1 to 8 minutes to download and 2.5 to 5.5 minutes to score; Llama 2 70B ran on two 141 GB GPUs. Disk: the checkpoint and 231 MB of data. `--shard i/n` scores every n-th file so that several machines can share a run; `--merge` combines the parts.
-- **Start token.** `--start auto` (default) is the rule above; `bos`, `eos` and `newline` force one. Some models are sensitive to it: see the `alt_*` columns of `data/scores/our_scores.csv`.
+- **Hardware.** The weights are loaded in bfloat16, about 2 GB per billion parameters plus some headroom, spread over all visible GPUs. Four of the validation models (20B to 34B parameters) each fit on one 80 GB GPU, where they took 1 to 6 minutes to download and 2.5 to 5.5 minutes to score; Llama 2 70B ran on two 141 GB GPUs. Disk: the checkpoint and 231 MB of data. `--shard i/n` scores every n-th file so that several machines can share a run; `--merge` combines the parts.
+- **Start token.** `--start auto` (default) is the rule above; `bos`, `eos` and `newline` force one. Some models are sensitive to it: see the `alt_*` columns of `data/scores/our_scores.csv`. There is no option for a start prefix or a start token id, so this script cannot reproduce the GLM-4.5 Base and Qwen 72B rows; the Modal code can.
 - **Gated repositories.** Set `HF_TOKEN` in the environment or log in with the Hugging Face CLI.
 - **Repository code.** `--trust-remote-code` runs Python from the model repository, which a few architectures need. It is off by default, and the script refuses to start with it while a Hugging Face token is available: use a machine or container with no credentials.
 - `--limit N` scores the first N files of each language, as a smoke test. Such a result is not comparable with published numbers.
@@ -61,15 +61,15 @@ What this does and does not show:
 
 - The standalone scorer is a rewrite of the measurement in `modal_app/`, so the table shows that the rewrite is faithful, not that the measurement is right.
 - The independent check of the measurement is Marin's published numbers for the checkpoints we both scored. Gemma 4 31B agrees to 0.00002 bits per byte. DeepSeek V3.2 Exp Base does not: our run reads 0.3054 against Marin's 0.3081 (C++ equal, Python 1.3% lower), and we did not find the cause. Both are rows of `data/scores/our_scores.csv` with the `marin_*` columns filled.
-- Not exercised by these five runs: repository code and gated repositories. Smaller checks on small models covered `--shard` with `--merge`, repositories with `.bin` weights only, and the three tokenizer choices.
+- Not exercised by these five runs: repository code and gated repositories. Smaller checks on small models covered `--shard` with `--merge`, repositories with `.bin` weights only, and the three tokenizer choices; their result files are not included here.
 
 ## `modal_app/`: the code that produced `data/scores/`
 
 The record of what was run, not a maintained tool. Before publishing, private settings were changed (the Modal environment name, local paths, output locations) and so was the User-Agent string of the model-information requests; nothing else. The cleaned copies were checked offline (they parse, import, and rebuild our tables from the saved results) but were not redeployed.
 
 - `open_loss_app.py`: the Modal app `open-loss-scoring`. `prep_data` builds the 960-file subset; `_score_impl` is the measurement; the `score_*` functions run it on different GPUs. The rest downloads weights or checks tokenizers.
-- `driver.py`: runs on your machine. It holds the model table (repository, release date, the evidence that each checkpoint is a pretrain checkpoint, the GPU function used), starts runs and collects results.
-- `PROTOCOL_NOTES.md`: what the two reference implementations do, what this one does, the validation, and notes on each model (start tokens, tokenizers, weights stored in FP8, repository code, what failed).
+- `driver.py`: runs on your machine. It holds the model table (repository, release date, the evidence that each checkpoint is a pretrain checkpoint, a default GPU function), starts runs and collects results. Several published runs overrode the defaults (GPUs, number of shards, start tokens); `data/scores/our_scores.csv` records what each run used.
+- `PROTOCOL_NOTES.md`: what the two reference implementations do, what this one does, the validation, and notes on each model (start tokens, tokenizers, weights stored in FP8, repository code, what failed). It is the working record written during the runs; where it differs from `data/scores/our_scores.csv`, the CSV is right.
 
 ### What it needs
 
