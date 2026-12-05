@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+index_page.html
+results/
+# working files of scoring/modal_app/driver.py
+scoring/modal_app/results/
+scoring/modal_app/state.json
+scoring/modal_app/state.lock
+scoring/modal_app/rows.json
+scoring/modal_app/invalid_runs.json
+scoring/modal_app/logs/

@@ -1,0 +1,88 @@
+[
+  {
+    "name": "gemma-4-31b",
+    "repo": "google/gemma-4-31B",
+    "revision": "5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89",
+    "gpu": "H100!",
+    "scorer_args": [],
+    "reference_per_file": "../../data/scores/per_file/gemma-4-31b.json",
+    "published": {
+      "our_scores.csv": {
+        "cpp_bpb": 0.250829,
+        "python_bpb": 0.380603,
+        "mean_bpb": 0.315716
+      },
+      "Marin, October table": {
+        "cpp_bpb": 0.250811,
+        "python_bpb": 0.380616,
+        "mean_bpb": 0.315713
+      }
+    }
+  },
+  {
+    "name": "olmo-3-32b",
+    "repo": "allenai/Olmo-3-1125-32B",
+    "revision": "c2b61dae89a1ad10e4ad5653d0e46b590902607b",
+    "gpu": "H100!",
+    "scorer_args": [],
+    "reference_per_file": "../../data/scores/per_file/olmo-3-32b.json",
+    "published": {
+      "our_scores.csv": {
+        "cpp_bpb": 0.310345,
+        "python_bpb": 0.446945,
+        "mean_bpb": 0.378645
+      }
+    }
+  },
+  {
+    "name": "gpt-neox-20b",
+    "repo": "EleutherAI/gpt-neox-20b",
+    "revision": "c292233c833e336628618a88a648727eb3dff0a7",
+    "gpu": "H100!",
+    "scorer_args": [],
+    "reference_per_file": "../../data/scores/per_file/gpt-neox-20b.json",
+    "published": {
+      "our_scores.csv": {
+        "cpp_bpb": 0.414106,
+        "python_bpb": 0.612082,
+        "mean_bpb": 0.513094
+      }
+    }
+  },
+  {
+    "name": "yi-34b__sp",
+    "repo": "01-ai/Yi-34B",
+    "revision": "e1fa7c83283f2e1d5a12cb4adea37c3f829e28f8",
+    "gpu": "H100!",
+    "scorer_args": [
+      "--tokenizer",
+      "sentencepiece"
+    ],
+    "reference_per_file": "../../data/scores/per_file/yi-34b__sp.json",
+    "published": {
+      "our_scores.csv": {
+        "cpp_bpb": 0.311924,
+        "python_bpb": 0.468086,
+        "mean_bpb": 0.390005
+      }
+    }
+  },
+  {
+    "name": "llama-2-70b__sp",
+    "repo": "NousResearch/Llama-2-70b-hf",
+    "revision": "d955dd853c3a2e520ba165462ae3208e7ddbe1e7",
+    "gpu": "H200:2",
+    "scorer_args": [
+      "--tokenizer",
+      "sentencepiece"
+    ],
+    "reference_per_file": "../../data/scores/per_file/llama-2-70b__sp.json",
+    "published": {
+      "our_scores.csv": {
+        "cpp_bpb": 0.298352,
+        "python_bpb": 0.452609,
+        "mean_bpb": 0.375481
+      }
+    }
+  }
+]

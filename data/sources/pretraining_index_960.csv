@@ -1,0 +1,30 @@
+model,hf_repo,checkpoint_kind,released_index,params_total_B,cpp_bpb,python_bpb,mean_bpb,n_cpp_files,n_python_files,source_url
+Kimi K3.1 Pro,moonshotai/Kimi-K3.1-Pro,post,2026-11-02,2780.0,0.1794,0.2652,0.2223,470,490,https://eliebak.com/pretraining-index
+Inkling 2 Small,thinkingmachines/Inkling-2-Small,post,2026-11-04,594.0,0.1959,0.2598,0.2279,470,490,https://eliebak.com/pretraining-index
+Kimi K3,moonshotai/Kimi-K3,post,2026-06-13,2780.0,0.183,0.2739,0.2285,470,490,https://eliebak.com/pretraining-index
+DeepSeek V4.1 Flash (1017),deepseek-ai/DeepSeek-V4.1-Flash-1017,post,2026-10-17,763.0,0.1997,0.2787,0.2392,470,490,https://eliebak.com/pretraining-index
+Reflection Beam 1.0,reflection/Beam-1.0-501B-A23B,post,2026-10-07,501.0,0.2044,0.2954,0.2499,470,490,https://eliebak.com/pretraining-index
+Muse Spark Open,meta-models/Muse-Spark-Open-816B-A42B,post,2026-09-15,816.0,0.2007,0.3019,0.2513,470,490,https://eliebak.com/pretraining-index
+ERNIE 5.5 Flash Base,baidu/ERNIE-5.5-Flash-Base,base,2026-10-21,144.0,0.2112,0.3065,0.2589,470,490,https://eliebak.com/pretraining-index
+GLM-5.3 Flash,zai-org/GLM-5.3-Flash,post,2026-08-25,321.0,0.2185,0.3199,0.2692,470,490,https://eliebak.com/pretraining-index
+DeepSeek V4 Pro Base,deepseek-ai/DeepSeek-V4-Pro-Base,base,2026-04-22,1601.0,0.212,0.3384,0.2752,470,490,https://eliebak.com/pretraining-index
+Nemotron 3 Ultra Base,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-Base-BF16,base,2026-06-03,550.0,0.222,0.3289,0.2755,470,490,https://eliebak.com/pretraining-index
+Inkling 2 Mini,thinkingmachines/Inkling-2-Mini,post,2026-11-17,26.4,0.2438,0.3133,0.2785,470,490,https://eliebak.com/pretraining-index
+Marin Mochi 535B (final),open-athena/Marin-Mochi-535B-A23B,base,2026-11-03,535.0,0.2283,0.3457,0.287,470,490,https://eliebak.com/pretraining-index
+DeepSeek V4 Flash Base,deepseek-ai/DeepSeek-V4-Flash-Base,base,2026-04-22,292.0,0.2217,0.3526,0.2872,470,490,https://eliebak.com/pretraining-index
+Mistral Large 4,mistralai/Mistral-Large-4-1T-A52B,post,2026-09-30,1000.0,0.2379,0.3406,0.2892,470,490,https://eliebak.com/pretraining-index
+Nemotron 3.5 Super VL Base,nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16,base,2026-10-12,120.0,0.2362,0.3449,0.2906,470,490,https://eliebak.com/pretraining-index
+Nemotron 3 Super Base,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16,base,2026-03-10,120.0,0.2414,0.3514,0.2964,470,490,https://eliebak.com/pretraining-index
+Muse Glimmer 30B,meta-models/Muse-Glimmer-30B,post,2026-08-09,29.6,0.2493,0.3705,0.3099,470,490,https://eliebak.com/pretraining-index
+Ripple 65B Base,ricursiveAI/Ripple-65B-Base-Preview,base,2026-10-14,64.8,0.2491,0.3733,0.3112,470,490,https://eliebak.com/pretraining-index
+Step 3.5 Flash Base,stepfun-ai/Step-3.5-Flash-Base,base,2026-03-02,198.0,0.2376,0.3859,0.3118,470,490,https://eliebak.com/pretraining-index
+Laguna M.1 base,poolside/Laguna-M.1-base,base,2026-06-05,226.0,0.2463,0.379,0.3127,470,490,https://eliebak.com/pretraining-index
+Step 3.5 Flash Base (midtrain),stepfun-ai/Step-3.5-Flash-Base-Midtrain,base,2026-03-02,198.0,0.2439,0.3839,0.3139,470,490,https://eliebak.com/pretraining-index
+Gemma 4 31B,google/gemma-4-31B,post,2026-03-12,31.3,0.2508,0.3806,0.3157,470,490,https://eliebak.com/pretraining-index
+Qwen3.8-Flash-Next,Qwen/Qwen3.8-Flash-Next,post,2026-08-24,180.0,0.269,0.3714,0.3202,470,490,https://eliebak.com/pretraining-index
+Ripple 65B,ricursiveAI/Ripple-65B-Preview,post,2026-11-04,64.8,0.28,0.3691,0.3246,470,490,https://eliebak.com/pretraining-index
+Step 3.5 Flash,stepfun-ai/Step-3.5-Flash,post,2026-02-01,199.0,0.254,0.4051,0.3295,470,490,https://eliebak.com/pretraining-index
+Gemma 4 26B-A4B,google/gemma-4-26B-A4B,post,2026-03-12,25.2,0.2607,0.4001,0.3304,470,490,https://eliebak.com/pretraining-index
+Nemotron 3 Nano Base,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,base,2025-12-03,31.6,0.2989,0.4438,0.3714,470,490,https://eliebak.com/pretraining-index
+OLMo 3 32B,allenai/Olmo-3-1125-32B,base,2025-11-04,32.2,0.3103,0.447,0.3786,470,490,https://eliebak.com/pretraining-index
+Marin 32B base,marin-community/marin-32b-base,base,2025-10-25,32.0,0.3184,0.4615,0.3899,470,490,https://eliebak.com/pretraining-index

@@ -1,0 +1,13 @@
+# For the figure and the checks (scripts/). Scoring checkpoints needs more: see scoring/requirements.txt.
+# Everything is pinned so that the output files come out byte-identical to the committed ones
+# (the PDF bytes depend on fonttools as well as matplotlib).
+matplotlib==3.11.1
+numpy==2.5.2
+fonttools==4.69.1
+contourpy==1.4.0
+cycler==0.12.1
+kiwisolver==1.5.1
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0

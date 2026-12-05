@@ -1,0 +1,115 @@
+model,eci,eci_ci_low,eci_ci_high,release_date,organization,model_accessibility,source_url
+Kimi K3.1 Pro,160.92,158.72,163.31,2026-10-23,Moonshot,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek V4.1 Flash 1017,159.23,157.07,161.6,2026-10-17,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K3,158.37,156.41,160.48,2026-07-16,Moonshot,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+GLM-5.3,156.87,154.75,159.11,2026-08-14,Z.ai (Zhipu AI),Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek V4.1 Flash,156.86,155.0,158.87,2026-09-09,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek V4 Pro 0813,155.85,154.01,157.81,2026-08-13,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Muse Spark Open,155.42,153.34,157.64,2026-10-15,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Mistral Large 4,154.48,151.82,157.18,2026-10-29,Mistral AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek V4 Flash 0731,154.34,152.5,156.33,2026-07-31,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+GLM-5.3-Flash,153.58,151.79,155.48,2026-08-20,Z.ai (Zhipu AI),Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+GLM-5.2,153.02,151.34,154.82,2026-06-16,Z.ai (Zhipu AI),Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Mistral Large 4 Preview,152.72,150.92,154.66,2026-10-06,Mistral AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen 3.8 27B,152.56,150.58,154.68,2026-08-14,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K2.6,151.72,149.97,153.55,2026-04-20,Moonshot,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Inkling 2 Mini,151.67,149.82,153.63,2026-11-20,Thinking Machines,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K2.7 Code,151.11,149.09,153.13,2026-06-12,Moonshot,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Beam 1.0,150.8,148.58,153.04,2026-10-05,Reflection,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Inkling-Small,150.72,148.98,152.55,2026-07-15,Thinking Machines,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+GLM-5.1,150.63,148.59,152.65,2026-04-07,Z.ai (Zhipu AI),Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V4-Pro,150.15,148.45,152.01,2026-04-24,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K2.5,148.77,147.23,150.39,2026-01-27,Moonshot,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Inkling,148.35,146.75,149.95,2026-07-15,Thinking Machines,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3.5 397B-A17B,147.88,145.73,150.03,2026-02-13,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+MiniMax-M3,147.81,145.76,149.97,2026-06-01,MiniMax,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Nemotron 3 Ultra,146.97,144.93,149.02,2026-06-04,Nvidia,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V4-Flash,146.87,143.51,150.19,2026-04-24,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3.6 27B,146.77,144.64,148.95,2026-04-22,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+GLM-5,146.45,144.81,148.07,2026-02-11,Z.ai (Zhipu AI),Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V3.2,146.21,144.71,147.69,2025-12-01,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K2 Thinking,145.44,143.6,147.27,2025-11-06,Moonshot,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V3.2-Exp,144.4,142.12,146.79,2025-09-29,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen 3.6 35B-A3B,144.11,142.21,145.96,2026-04-14,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Gemma 4 31B IT,144.09,141.72,146.55,2026-04-02,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen3.5-35B-A3B,143.99,141.57,146.52,2026-02-24,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+GLM-4.7,143.37,141.44,145.29,2025-12-22,Z.ai (Zhipu AI),Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-235B-A22B-Thinking (Jul 2025),143.27,141.37,145.13,2025-07-25,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Mistral Medium 3.5,141.58,138.35,144.71,2026-04-28,Mistral AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Gemma 4 26B A4B,141.57,139.15,143.95,2026-04-02,Google DeepMind,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Kimi K2 (Jul 2025),141.2,138.2,143.91,2025-07-12,Moonshot,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V3.1,140.83,137.64,144.07,2025-08-21,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-R1 (May 2025),140.68,138.91,142.43,2025-05-28,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+gpt-oss-120b,140.26,138.37,142.1,2025-08-05,OpenAI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3.5-9B,139.52,137.3,141.69,2026-02-24,Alibaba,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+DeepSeek-R1,138.57,136.65,140.38,2025-01-20,DeepSeek,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-235B-A22B,138.38,136.08,140.63,2025-04-28,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-30B-A3B-Thinking (Jul 2025),138.37,135.84,140.79,2025-07-30,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-235B-A22B-Instruct (Jul 2025),137.96,135.81,140.11,2025-07-25,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-32B,136.87,134.39,139.25,2025-04-29,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+QwQ-32B,136.52,133.84,139.08,2025-03-05,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-14B,136.13,133.45,138.7,2025-04-29,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V3 (Mar 2025),135.27,133.11,137.3,2025-03-24,DeepSeek,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+gpt-oss-20b,134.97,132.48,137.29,2025-08-05,OpenAI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-30B-A3B-Instruct (Jul 2025),134.89,132.07,137.57,2025-07-29,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen3-30B-A3B,134.26,131.46,136.85,2025-04-29,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Llama 4 Maverick,132.2,129.79,134.37,2025-04-06,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen3-8B,132.2,129.17,135.04,2025-04-28,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek-V3,131.64,129.14,134.03,2024-12-26,DeepSeek,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Phi-4,129.29,126.27,132.05,2024-12-12,Microsoft Research,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Llama 3.1-405B,127.92,125.11,130.54,2024-07-23,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 4 Scout,127.71,125.02,130.21,2025-04-05,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Gemma 3 27B,127.61,124.65,130.4,2025-03-12,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen2.5-72B,127.22,124.38,129.87,2024-09-19,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Mistral Large 2 (Jul 2024),126.48,123.29,129.39,2024-07-24,Mistral AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+Llama 3.3 70B,126.2,123.27,128.85,2024-12-06,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 3.1-70B,124.72,121.5,127.66,2024-07-23,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 3.2 90B,122.95,119.29,126.23,2024-09-24,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen2-72B,122.41,118.79,125.59,2024-06-07,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Llama 3-70B,121.4,117.61,124.69,2024-04-18,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+"DeepSeek-V2 (MoE-236B, May 2024)",120.8,114.31,127.31,2024-05-07,DeepSeek,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Mixtral 8x22B,118.79,114.4,122.52,2024-04-17,Mistral AI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Gemma 2 27B,118.73,114.6,122.35,2024-06-24,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen2.5-Coder-32B,118.73,110.48,127.03,2024-09-18,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+phi-3-small 7.4B,116.38,110.57,121.87,2024-04-23,Microsoft,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+phi-3-medium 14B,114.26,109.6,118.52,2024-04-23,Microsoft,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Mistral NeMo,114.01,109.14,118.59,2024-07-18,Mistral AI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Mixtral 8x7B,113.35,108.5,117.74,2023-12-11,Mistral AI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Gemma 2 9B,112.51,107.22,117.38,2024-06-24,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 3.1-8B,110.97,105.44,115.87,2024-07-23,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+phi-3-mini 3.8B,110.75,104.58,116.45,2024-04-23,Microsoft,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Stable Beluga 2,109.7,102.7,116.19,2023-07-20,Stability AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+Llama 3-8B,109.27,103.99,113.89,2024-04-18,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Qwen2.5-Coder (7B),107.74,98.65,115.94,2024-09-18,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Falcon-180B,107.25,98.87,114.78,2023-09-06,Technology Innovation Institute,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 2-70B,105.95,100.05,111.31,2023-07-18,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Gemma 7B,103.5,96.35,110.04,2024-02-21,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Mistral 7B v0.1,103.11,95.78,109.72,2023-09-27,Mistral AI,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen-14B,102.18,93.71,109.75,2023-09-24,Alibaba,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+LLaMA-65B,101.9,94.02,108.99,2023-02-24,Meta AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+Falcon 2 11B,99.73,89.19,109.02,2024-05-09,Technology Innovation Institute,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+LLaMA-33B,97.02,87.71,105.08,2023-02-24,Meta AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+Llama 2-13B,96.92,88.7,104.39,2023-07-18,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Phi-2,96.66,87.34,104.35,2023-12-12,Microsoft,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+StarCoder 2 15B,96.56,85.52,106.29,2024-02-20,"Hugging Face,ServiceNow,Nvidia,BigCode",Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Yi 6B,94.81,84.69,103.46,2023-11-22,01.AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Baichuan2-13B,92.38,81.88,101.33,2023-09-06,Baichuan,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Falcon-40B,91.31,81.14,100.1,2023-05-25,Technology Innovation Institute,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen2.5-Coder (1.5B),89.73,77.04,100.42,2024-09-18,Alibaba,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Qwen-7B,89.69,79.06,98.85,2023-09-28,Alibaba,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+LLaMA-13B,86.03,74.67,95.6,2023-02-24,Meta AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+MPT-30B,86.0,74.67,95.75,2023-06-22,MosaicML,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Baichuan 2-7B,84.29,71.77,94.73,2023-09-20,Baichuan,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Llama 2-7B,83.93,72.11,94.1,2023-07-18,Meta AI,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+LLaMA-7B,78.15,65.33,89.41,2023-02-24,Meta AI,Open weights (non-commercial),https://epoch.ai/data/eci_scores.csv
+DeepSeek Coder 33B,77.26,62.19,89.98,2023-11-02,"DeepSeek,Peking University",Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Gemma 2B,76.6,62.95,88.15,2024-02-21,Google DeepMind,Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+MPT-7B,74.44,60.27,86.67,2023-05-05,MosaicML,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Falcon-7B,74.1,59.62,86.21,2023-04-24,Technology Innovation Institute,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+StarCoder 2 7B,73.45,57.02,87.22,2024-02-20,"Hugging Face,ServiceNow,Nvidia,BigCode",Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+XGen-7B,71.36,55.25,84.65,2023-06-27,Salesforce,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Phi-1.5,69.41,52.31,84.04,2023-09-11,Microsoft,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+DeepSeek Coder 6.7B,68.56,50.56,83.18,2023-11-02,"DeepSeek,Peking University",Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+StarCoder 2 3B,67.56,49.2,82.28,2024-02-22,"Hugging Face,ServiceNow,Nvidia,BigCode",Open weights (restricted use),https://epoch.ai/data/eci_scores.csv
+Dolly 2.0-12b,56.94,37.6,73.99,2023-04-11,Databricks,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
+Cerebras-GPT-13B,50.44,28.72,68.83,2023-03-20,Cerebras Systems,Open weights (unrestricted),https://epoch.ai/data/eci_scores.csv
