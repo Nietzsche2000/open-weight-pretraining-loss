@@ -5,6 +5,7 @@ Pre-training Index's per-document scores restricted to the 960 files (data/sourc
 
 Run: python scripts/check_agreement.py
 """
+import argparse
 import csv
 import os
 
@@ -17,6 +18,7 @@ def read(rel):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     marin, ours, index = {}, {}, {}
     for r in read("data/sources/marin_issue_12173.csv"):
         repo = "open-athena/Marin-Mochi-535B-A23B" if r["label"].startswith("Mochi") else r["weights"]

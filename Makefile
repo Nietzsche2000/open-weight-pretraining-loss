@@ -15,6 +15,7 @@ check:
 
 # rebuild everything and fail if a committed data or figure file changes
 verify: all
+	@git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "make verify needs a git clone (it compares with the committed files)"; exit 1; }
 	git diff --stat --exit-code -- data figure
 
 .PHONY: all data figure check verify

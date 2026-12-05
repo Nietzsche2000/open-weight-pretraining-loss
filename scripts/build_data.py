@@ -11,6 +11,7 @@ Output:
 
 Run:  python scripts/build_data.py
 """
+import argparse
 import csv
 import datetime as dt
 import os
@@ -119,6 +120,7 @@ def read(path):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     rows = []
 
     # --- Anthropic and OpenAI panels: the article's own Figure 1 data

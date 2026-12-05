@@ -7,6 +7,7 @@ model, where one is public, is matched by hand in FRONTIER_BASE / FRONTIER_POST 
 
 Run: python scripts/frontier_models.py
 """
+import argparse
 import csv
 import os
 
@@ -16,6 +17,7 @@ START = "2023-06"           # the open-weight series of the figure starts in 202
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     with open(os.path.join(ROOT, "data/sources/epoch_eci_open_weight.csv"), encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["eci"]]
     rows.sort(key=lambda r: (r["release_date"], -float(r["eci"])))

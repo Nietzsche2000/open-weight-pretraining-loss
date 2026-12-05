@@ -1,7 +1,8 @@
-"""Print the open-weight points of data/loss_points.csv as Markdown tables (the tables of the README).
+"""Print every open-weight point of data/loss_points.csv as Markdown tables: on the line, hatched, rings, not drawn.
 
 Run: python scripts/tables.py
 """
+import argparse
 import csv
 import os
 
@@ -23,6 +24,7 @@ def table(rows):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     with open(os.path.join(ROOT, "data/loss_points.csv"), encoding="utf-8") as f:
         rows = sorted((r for r in csv.DictReader(f) if r["panel"] == "Open-weight"), key=lambda r: r["date_iso"])
     drawn = lambda r: r["series"] == "frontier" or r["tier"] == "frontier_model"

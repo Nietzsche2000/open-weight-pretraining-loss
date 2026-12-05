@@ -114,7 +114,7 @@ def start_token(tokenizer, mode):
     if mode == "auto":
         mode = "bos" if tokenizer.bos_token_id is not None else "eos"
     if mode == "newline":
-        token_id = tokenizer.encode("\n", add_special_tokens=False)[0]
+        token_id = tokenizer.encode("\n", add_special_tokens=False)[-1]  # last id: some tokenizers put a space first
     else:
         token_id = tokenizer.bos_token_id if mode == "bos" else tokenizer.eos_token_id
     assert token_id is not None, f"the tokenizer declares no {mode} token"
@@ -254,7 +254,7 @@ def parse_args():
     p.add_argument("--out", default="result.json", help="result file (default: result.json)")
     p.add_argument("--start", choices=["auto", "bos", "eos", "newline"], default="auto",
                    help="start token. auto (default): BOS, or EOS when the tokenizer declares no BOS. "
-                   "newline: the first token of a line break")
+                   "newline: the token of a line break")
     p.add_argument("--chunk", type=int, default=4000,
                    help="most file tokens per forward pass (default 4000; lowered to the context length minus one "
                    "when the model's context is shorter)")

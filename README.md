@@ -5,7 +5,7 @@
 On 4 December 2026 Anthropic published [Measuring model capabilities for pacing the frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier). Its first figure, *Pretraining loss over time*, shows the loss of Anthropic's and OpenAI's models on each lab's own codebase. This repository adds a third panel for **open-weight models**, with everything needed to reproduce it.
 
 - The first two panels are redrawn from the data published with the article.
-- The third panel is new. Each point is one open-weight checkpoint scored on 960 public C++ and Python files pushed to GitHub in October 2026 (the first 5 KB or so of each). The value is bits per byte, the mean of the two languages.
+- The third panel is new. Each point is one open-weight checkpoint scored on 960 public C++ and Python files pushed to GitHub in October 2026. The value is bits per byte, the mean of the two languages.
 
 This is not a publication of Anthropic, OpenAI or any model developer.
 
@@ -13,7 +13,6 @@ This is not a publication of Anthropic, OpenAI or any model developer.
 
 The line joins the pretrain (base) checkpoints that had the lowest loss, among the pretrain checkpoints scored here, at their release.
 
-<!-- line-table:start -->
 The line falls 46%, from 0.513 to 0.275 bits per byte, between February 2022 and April 2026; from Llama 2 70B in July 2023 it falls 27%.
 
 | Released | Pretrain checkpoint | Loss (bits per byte) | Scored by |
@@ -31,7 +30,6 @@ The line falls 46%, from 0.513 to 0.275 bits per byte, between February 2022 and
 | 2026-04-24 | DeepSeek V4 Pro Base | 0.2752 | Marin |
 
 Hatched on the figure: DeepSeek V2, Qwen2 72B, Qwen2.5 72B, Qwen3 14B Base, DeepSeek V3.1 Base and DeepSeek V3.2 Exp Base. Rings: Kimi K3, GLM-5.3, Muse Spark Open, Beam 1.0, DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro and Inkling 2 Small. On the figure DeepSeek V2 is almost hidden behind Mixtral 8x22B.
-<!-- line-table:end -->
 
 Also drawn, never on the line:
 
@@ -42,18 +40,16 @@ Every point, with its C++ and Python values, repository and source, is in `data/
 
 ## Before reading much into it
 
-<!-- caveats:start -->
 1. **Heights and slopes cannot be compared between panels.** Each lab measures on its own private code, in its own unit; the third panel is public code in bits per byte. As far as we know, no open-weight checkpoint has a published score on Anthropic's or OpenAI's text.
 2. **"Lowest so far" is among 38 pretrain checkpoints** (32 scored here, 5 by Marin, 1 from the Pre-training Index). Not scored, and each could be on the line: Falcon 180B (gated; the account we used had not accepted its terms), Mistral Large 3 Base (December 2025) and MiMo V2.5 Pro Base (April 2026), which our setup could not load. The first LLaMA of February 2023 has no official public weights. Code-specialised checkpoints (Code Llama, DeepSeek Coder) are left out on purpose: the text is code.
 3. **The line ends in April 2026, and one later checkpoint is left off on purpose.** ERNIE 5.5 Flash Base (released 2026-10-21) scores 0.2589 on the Pre-training Index's per-file data and would be the last point of the line. It is not drawn, by the author's decision: it was not scored by us, and its lead over DeepSeek V4 Pro Base comes almost entirely from the Python files (about 9% lower there; 0.3% on C++, which is within the noise). It is in `data/loss_points.csv` with series `removed`; delete it from `OFF_FIGURE` in `scripts/build_data.py` to draw it.
 4. **Small steps are not robust.** The steps of 2% or less are DeepSeek LLM 67B Base to Mixtral 8x7B (0.57%), DeepSeek V3 Base to Kimi K2 Base (2.0%) and Kimi K2 Base to GLM-4.5 Base (0.55%). On C++ alone the line loses Kimi K2 Base. On Python alone the line loses GLM-4.5 Base and gains Nemotron 3 Super Base and Nemotron 3 Ultra Base. Every point on the line stays on it in at least 78% of 2,000 resamples of the files (the lowest is GLM-4.5 Base); Kimi K2 Base and DeepSeek V4 Pro Base have no per-file scores here and are assumed to move with the average checkpoint. Off the line, Nemotron 3 Ultra Base joins it in 15% of resamples (20% when the Pre-training Index's per-file scores are used as well). (`python scripts/check_line.py`, results in `data/line_robustness.csv`.)
 5. **Most points have a single measurer, and measurers do not always agree.** Three measurers (Marin contributors, the Pre-training Index and this work) agree within 0.22% in 20 of 21 comparisons, on 19 checkpoints (`python scripts/check_agreement.py`). The exception is DeepSeek V3.2 Exp Base, where our run reads 0.9% below Marin's (0.3054 against 0.3081; C++ 0.1% lower, Python 1.3% lower), and we did not find the cause. Of the points drawn, only DeepSeek V4 Pro Base, DeepSeek V3.2 Exp Base, Kimi K3, Beam 1.0, DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro and Inkling 2 Small were scored by more than one of them. A checkpoint joins the line only if it beats the previous low by more than 0.25%; that is a minimum step, not the uncertainty of a point. The step from Kimi K2 Base (Marin's number) to GLM-4.5 Base (ours) is smaller than that disagreement, so the order of these two is not established.
 6. **The start token matters for some models.** We put the tokenizer's beginning-of-sequence token (BOS) in front of each file, or its end-of-sequence token (EOS) when it declares no BOS. With a newline start instead, Nemotron 3 Nano Base scores 7.0% lower, Qwen3 14B Base (on the figure) scores 5.0% lower, DeepSeek V4 Flash Base scores 1.3% higher and Nemotron 3 Ultra Base scores 1.1% lower, and Jamba v0.1 and Laguna M.1 base break without the BOS. For the other 16 checkpoints with a second reading the change is under 0.7% (`alt_*` columns of `data/scores/our_scores.csv`). 13 checkpoints, among them 7 of the 9 line points scored here, have one reading only. GLM-4.5 Base is scored with GLM's official start prefix `[gMASK]<sop>`, the start Marin uses for GLM-5.3; with EOS it reads 0.2908.
-7. **The text is public and recent.** The files are one file from each of many repositories created in October 2026, cut to about 5 KB by the dataset. Marin removed 40 of the 1,000: 21 that matched a 16.6-billion-token sample of its own model's training data and 19 vendored, generated or near-duplicate files. Nobody has screened them against another model's training data. A checkpoint released after October 2026 could have been trained on them, and code in new repositories is often written with AI assistance, which may favour newer models.
+7. **The text is public and recent.** The files are one file from each of many repositories created in October 2026; the dataset cuts 40% of them and keeps their beginning. Marin removed 40 of the 1,000: 21 that matched a 16.6-billion-token sample of its own model's training data and 19 vendored, generated or near-duplicate files. Nobody has screened them against another model's training data. A checkpoint released after October 2026 could have been trained on them, and code in new repositories is often written with AI assistance, which may favour newer models.
 8. **Two old models have a 2,048-token context** (GPT-NeoX-20B, OPT 66B). Their files are cut into 2,047-token chunks that restart without context, which overstates their loss a little.
 9. **Which models are drawn is a choice.** "Frontier model" here means a model that held, or came within 3 points of, the highest Epoch Capabilities Index among open-weight models at its release (`python scripts/frontier_models.py`); any checkpoint on the line is drawn as well. A pretrain checkpoint stands for the model it was released with. Many frontier models have no public pretrain checkpoint and cannot be on the line; rings exist only where someone scored the released weights on these files. Three exceptions to the rule are the author's choice: Beam 1.0 (7.6 points under the best open model) and Inkling 2 Small (no Epoch score yet) among the rings, and GLM-4.5 Base (no Epoch score; it is on the line in any case).
 10. **Notes on single checkpoints.** DeepSeek V3.1 Base continues the DeepSeek V3 Base run with a longer context-extension phase, and V3.2 Exp Base is V3.1 with sparse attention added (DeepSeek's model cards); they are not new pretraining runs. V3 Base scores lower than both here and in the table at github.com/astOwOlfo/perplexity_and_benchmarks_public, while Amazon's private code has V3.1 ahead. Kimi K2 Base is called the foundation model by its developer, whose report says the pre-training corpus includes text rephrased by a language model. Llama 2 70B, Llama 3 70B and Llama 3.1 70B were read from mirrors whose weight files have the same SHA-256 as Meta's gated repositories; Llama 3.1 405B from Meta's own. Llama 2 70B, Yi 34B and Jamba v0.1 are tokenised with their own sentencepiece models, because the tokenizer that transformers builds for them differs (see `scoring/README.md`).
-<!-- caveats:end -->
 
 ## Reproduce the figure
 
@@ -77,7 +73,7 @@ make
 | `python scripts/check_line.py` | recomputes the line on C++ only, Python only and 2,000 resamples of the files |
 | `python scripts/check_agreement.py` | compares the three measurers on the checkpoints they share |
 
-`make verify` runs the same steps and fails if any committed data or figure file changes. With the pinned versions in `requirements.txt` the output is byte-identical to the committed files; with other versions of matplotlib the picture is the same but the bytes may differ.
+`make verify` runs the same steps and fails if any committed data or figure file changes; it needs a git clone, not a downloaded archive. With the pinned versions in `requirements.txt` the output is byte-identical to the committed files. With other versions the points are the same, but label placement and bytes may differ.
 
 ## Reproduce the scores
 

@@ -4,7 +4,7 @@ How the scores in `data/scores/` were measured, and how to measure them again.
 
 ## The measurement
 
-- **Text.** The `content` column of the Hugging Face dataset `Jellyfish042/UncheatableEval-2026-10` at revision `87a300906c15c2433c5285035042dabdcbec0725`: the `github_cpp` and `github_python` rows, 500 each, minus 40 rows that the Marin project screened out ([marin-community/marin, issue 12173](https://github.com/marin-community/marin/issues/12173)). 470 C++ files and 490 Python files remain. The dataset keeps the beginning of each file, about 5 KB on average, so most files are cut.
+- **Text.** The `content` column of the Hugging Face dataset `Jellyfish042/UncheatableEval-2026-10` at revision `87a300906c15c2433c5285035042dabdcbec0725`: the `github_cpp` and `github_python` rows, 500 each, minus 40 rows that the Marin project screened out ([marin-community/marin, issue 12173](https://github.com/marin-community/marin/issues/12173)). 470 C++ files and 490 Python files remain, 5.2 KB on average. The dataset keeps 60% of them whole and cuts the other 40%, keeping their beginning (7.4 KB at the median, 10 KB at most).
 - **Tokens.** Each file is tokenised without special tokens, and one start token is put in front of it: the tokenizer's beginning-of-sequence token (BOS), or its end-of-sequence token (EOS) when it declares no BOS (Marin's rule). Every token of the file is predicted once. Two published rows start differently: GLM-4.5 Base with GLM's official two-token prefix `[gMASK]<sop>`, and Qwen 72B with a start token given by its id, because its tokenizer declares neither.
 - **Chunks.** A file with more than 4,000 tokens is cut into chunks that each start again from the start token. This happens for one file with one tokenizer, except for the two models with a 2,048-token context, whose files are cut at 2,047 tokens.
 - **Numerics.** Weights in bfloat16, one sequence per forward pass, cross-entropy on float32 logits, summed in float64.
@@ -60,7 +60,7 @@ The standalone scorer was run on five checkpoints and compared file by file with
 What this does and does not show:
 
 - The standalone scorer is a rewrite of the measurement in `modal_app/`, so the table shows that the rewrite is faithful, not that the measurement is right.
-- The independent check of the measurement is Marin's published numbers for the checkpoints we both scored. Gemma 4 31B agrees to 0.00002 bits per byte. DeepSeek V3.2 Exp Base does not: our run reads 0.3054 against Marin's 0.3081 (C++ equal, Python 1.3% lower), and we did not find the cause. Both are rows of `data/scores/our_scores.csv` with the `marin_*` columns filled.
+- The independent check of the measurement is Marin's published numbers for the checkpoints we both scored. Gemma 4 31B agrees to 0.00002 bits per byte. DeepSeek V3.2 Exp Base does not: our run reads 0.3054 against Marin's 0.3081 (C++ 0.1% lower, Python 1.3% lower), and we did not find the cause. Both are rows of `data/scores/our_scores.csv` with the `marin_*` columns filled.
 - Not exercised by these five runs: repository code and gated repositories. Smaller checks on small models covered `--shard` with `--merge`, repositories with `.bin` weights only, and the three tokenizer choices; their result files are not included here.
 
 ## `modal_app/`: the code that produced `data/scores/`
@@ -92,6 +92,18 @@ python driver.py rmweights mixtral-8x22b  # then delete the weights
 
 Results land in `scoring/modal_app/results/` (`scores.csv` and `per_file/`); set `OPEN_LOSS_CSV` and `OPEN_LOSS_PERFILE` to write elsewhere. The Modal environment is your profile's active one, or `MODAL_ENVIRONMENT`. Working files (`state.json` with call ids, `rows.json`, `logs/`) appear next to the driver. `spawn` scores the repository's head commit at that moment; the commits we scored are in `data/scores/our_scores.csv`.
 
+### Runs that did not use the table's defaults
+
+The model table holds defaults, and some published runs overrode them. **Three of the overrides change the score**: without them the driver reproduces a number we rejected or did not report.
+
+| Published run | Command | Why |
+|---|---|---|
+| `llama-2-70b__sp` | `python driver.py pipeline llama-2-70b '{"tag": "sp", "use_sentencepiece": true, "fn": "score_h200x3"}'` | the default tokenizer gives the invalid 0.471 |
+| `yi-34b__sp` | `python driver.py pipeline yi-34b '{"tag": "sp", "use_sentencepiece": true}'` | the default tokenizer differs from sentencepiece |
+| `glm-4.5-base__gmask` | `python driver.py pipeline glm-4.5-base '{"tag": "gmask", "starts": ["prefix:[gMASK]<sop>", "eos"], "n_shards": 2}'` | GLM's official start prefix |
+
+The others change only GPUs, shards or the number of start tokens read: `deepseek-v3-base` and `deepseek-v3.1-base` (`{"fn": "score_b200x5", "n_shards": 3, "starts": ["bos"]}`), `ernie-4.5-300b-base` (`{"fn": "score_b200x5", "n_shards": 2}`), `trinity-large-base` and `trinity-large-truebase` (`{"fn": "score_b200x8", "starts": ["bos"]}`), `nemotron-3-ultra-base` (`{"n_shards": 2, "starts": ["bos", "newline"]}`), and `ripple-65b-base__tokjson` (`spawn_x ripple-65b-base '{"tag": "tokjson"}'`). Runs of the largest models went through `pipeline` instead of `spawn`.
+
 ### Token and repository code
 
 The secret is attached only to the functions that fetch or score gated repositories. Repository code (`trust_remote_code`) runs only in the `score_rc_*` functions: no secret, both Volumes read-only, the result returned instead of written. `_score_impl` refuses repository code when a token variable is present. One limit: Modal's `restrict_modal_access` is not set, so code in a container can still reach the workspace through the container's Modal identity. For repositories you do not trust, use a workspace without secrets.
@@ -109,4 +121,4 @@ The secret is attached only to the functions that fetch or score gated repositor
 
 ## From the runs to `data/scores/`
 
-`data/scores/our_scores.csv` is the driver's table with these changes: `run_tag` is renamed `run`; three columns comparing with other text sets are removed; the three scores are recomputed from the per-file sums to six decimals; the two validation runs are in the same table; runs that were superseded or found invalid are left out (the first Llama 2 70B and Ripple 65B runs, two earlier Yi 34B runs, and the GLM-4.5 Base run with an EOS start, whose value is kept in the `alt_*` columns). `data/scores/per_file/<run>.json` is the driver's per-file result with the same renaming.
+`data/scores/our_scores.csv` is the driver's table with these changes: `run_tag` is renamed `run`; three columns comparing with other text sets are removed; the three scores are recomputed from the per-file sums to six decimals; the two validation runs are in the same table; runs that were superseded or found invalid are left out (the first Llama 2 70B and Ripple 65B runs, two earlier Yi 34B runs, and the GLM-4.5 Base run with an EOS start, whose value is kept in the `alt_*` columns); and the evidence text for DeepSeek V3.1 Base is replaced by the quotation from DeepSeek's model card, which the driver's table does not have. `data/scores/per_file/<run>.json` is the driver's per-file result with the same renaming.

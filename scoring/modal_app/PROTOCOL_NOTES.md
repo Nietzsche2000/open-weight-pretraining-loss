@@ -63,7 +63,7 @@ columns filled, and is not plotted).
 | this scorer | 0.23506 | 0.37578 | 0.30542 |
 | Marin, October table (4 decimals) | 0.2353 | 0.3808 | 0.3081 |
 
-C++ agrees; Python is 1.3% lower here and the mean 0.9% lower. The cause was not found. Ruled out: the tokenizer
+C++ is 0.1% lower here, Python 1.3% lower and the mean 0.9% lower. The cause was not found. Ruled out: the tokenizer
 (ids equal the repo's tokenizer.json on all 960 files under transformers 5.26.0 and under 4.46.3, the version
 DeepSeek's cards name); document length (this run sits 0.1 to 0.2% below DeepSeek V3.1 Base in every length bin
 of both languages, as the two models do in the table at github.com/astOwOlfo/perplexity_and_benchmarks_public: 0.3325 against 0.3332). Marin publishes aggregates
@@ -131,7 +131,7 @@ only for this model, so a per-file comparison is not possible from here.
   finished. The scorer now fetches weight files as many short ranged requests (64 MB each, fresh connection,
   dropped and re-queued when slow) and checks every file's SHA-256 against the Hub's metadata. Weights live on the
   container's own disk and vanish with it. The largest repositories (Mixtral 8x22B, Llama 3.1 405B, DeepSeek V3
-  Base, DeepSeek V3.1 Base, ERNIE 4.5 300B, Nemotron 3 Ultra, Trinity Large) and every run after 23:25 UTC are
+  Base, DeepSeek V3.1 Base, ERNIE 4.5 300B, Nemotron 3 Ultra, Trinity Large) and every later run are
   the exception:
   they are fetched by parallel CPU containers into the Modal Volume `open-loss-weights` (280 to 1,120 GB each; nine of
   ten fetches took 3 to 15 minutes, one took 38), copied from there onto the GPU container's disk, and the folder is deleted after scoring. Some
